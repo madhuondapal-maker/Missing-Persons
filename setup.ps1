@@ -10,6 +10,18 @@ Write-Host "   Every Missing Person Deserves to Be Found." -ForegroundColor Yell
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
+# --- Step 0: Auto-create .env if missing ---
+if (-not (Test-Path ".env")) {
+    Write-Host "[0/4] Creating .env configuration file..." -ForegroundColor White
+    Copy-Item ".env.example" ".env"
+    Write-Host "      .env created! (App runs in DEMO MODE by default)" -ForegroundColor Green
+    Write-Host "      To enable real AI features, add your Gemini API key:" -ForegroundColor Yellow
+    Write-Host "      Get a FREE key at: https://aistudio.google.com" -ForegroundColor Cyan
+    Write-Host ""
+} else {
+    Write-Host "[0/4] .env file found." -ForegroundColor Green
+}
+
 # --- Step 1: Check Node.js ---
 Write-Host "[1/4] Checking Node.js..." -ForegroundColor White
 try {
