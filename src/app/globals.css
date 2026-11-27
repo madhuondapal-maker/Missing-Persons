@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #F4F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --text-primary: #142238;
+  --text-muted: #64748B;
+  --accent-primary: #087EAC;
+  --accent-secondary: #315EDB;
+}
+
+.dark {
+  --bg-main: #080F1D;
+  --bg-surface: #101B2D;
+  --bg-card: #142238;
+  --text-primary: #F4F7FB;
+  --text-muted: #A6B4C8;
+  --accent-primary: #00D4FF;
+  --accent-secondary: #367BFF;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Cyber gradient backgrounds */
+.bg-gradient-cyber {
+  background: linear-gradient(135deg, #080F1D 0%, #0d1b35 50%, #0a1628 100%);
+}
+
+.border-cyber {
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+/* Neon accent glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.glow-emergency {
+  box-shadow: 0 0 25px rgba(240, 68, 82, 0.5);
+}
+
+/* Glass panels */
+.glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(20, 34, 56, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+}
+
+.dark .glass {
+  background: rgba(20, 34, 56, 0.6);
+}
+
+/* Status badge colors */
+.status-active {
+  background: rgba(0, 212, 255, 0.15);
+  color: #00D4FF;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+}
+
+.status-solved {
+  background: rgba(22, 199, 132, 0.15);
+  color: #16C784;
+  border: 1px solid rgba(22, 199, 132, 0.4);
+}
+
+.status-pending {
+  background: rgba(255, 181, 71, 0.15);
+  color: #FFB547;
+  border: 1px solid rgba(255, 181, 71, 0.4);
+}
+
+.status-verified {
+  background: rgba(54, 123, 255, 0.15);
+  color: #367BFF;
+  border: 1px solid rgba(54, 123, 255, 0.4);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  background: rgba(8, 15, 29, 0.85);
+}
+
+/* Form elements */
+.cyber-input {
+  background: rgba(10, 20, 40, 0.8);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  color: #F4F7FB;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-color: #00D4FF;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+.light .cyber-input,
+:not(.dark) .cyber-input {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #142238;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, #00D4FF, #367BFF);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+}
+
+/* Stat card pulse animation */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.pulse-soft {
+  animation: pulse-soft 2.5s infinite;
+}
+
+/* SOS pulse */
+@keyframes sos-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 68, 82, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(240, 68, 82, 0); }
+}
+
+.sos-pulse {
+  animation: sos-pulse 1.8s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #101B2D;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* Spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Alert blink */
+@keyframes blink-border {
+  0%, 100% { border-color: rgba(240, 68, 82, 0.6); }
+  50% { border-color: rgba(240, 68, 82, 0.1); }
+}
+.alert-blink {
+  animation: blink-border 1.5s ease-in-out infinite;
+}
+
+/* Mobile safe area */
+@supports (padding: max(0px)) {
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}

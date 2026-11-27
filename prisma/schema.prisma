@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Case {
+  id                        Int        @id @default(autoincrement())
+  applicationId             String     @unique
+  status                    String     @default("ACTIVE") // ACTIVE, SOLVED, PENDING, VERIFIED
+
+  // Section A: Missing Person Details
+  fullName                  String
+  nickname                  String?
+  photoUrl                  String
+  dateOfBirth               String?
+  age                       Int
+  gender                    String
+  height                    String
+  weight                    String?
+  skinTone                  String?
+  identifyingMarks          String
+  bloodGroup                String?
+  physicalDisability        String?
+  medicalConditions         String?
+  languagesSpoken           String?
+  nationality               String     @default("Indian")
+
+  // Section B: Physical Appearance & Clothing
+  hairColour                String?
+  hairStyle                 String?
+  eyeColour                 String?
+  clothingColour            String?
+  topWear                   String?
+  bottomWear                String?
+  footwear                  String?
+  accessories               String?
+  additionalIdentifyingInfo String?
+
+  // Section C: Last Known Location
+  missingDate               String
+  missingTime               String?
+  country                   String     @default("India")
+  state                     String
+  district                  String
+  cityVillage               String
+  fullAddress               String
+  landmark                  String?
+  gpsCoordinates            String?
+  lastSeenBy                String?
+
+  // Section D: Circumstances
+  whereLastSeen             String?
+  whatDoing                 String?
+  circumstances             String
+  wasTravelling             Boolean    @default(false)
+  knownDestination          String?
+  wasAccompanied            Boolean    @default(false)
+  additionalCircumstances   String?
+  previousIncidents         String?
+
+  // Section E: Guardian / Reporter Information (Restricted)
+  reporterName              String
+  reporterRelation          String
+  reporterMobile            String
+  reporterAltMobile         String?
+  reporterEmail             String?
+  reporterAddress           String
+  reporterState             String
+  reporterDistrict          String
+  preferredLanguage         String     @default("English")
+  emergencyContactPerson    String?
+  reporterPhotoProof        String?
+  reporterVerificationQuality String?
+
+  // Section F: Police Information
+  policeStationName         String?
+  policeStationLocation     String?
+  policeState               String?
+  policeDistrict            String?
+  officialComplaintRegistered Boolean   @default(false)
+  firGdNumber               String?
+  complaintDate             String?
+  policeDocUrl              String?
+
+  // Section G: Additional Evidence
+  additionalPhotos          String? // JSON string
+  supportingDocs            String? // JSON string
+
+  // AI-Generated Report Enhancements
+  aiStandardSummary         String?
+  aiPublicAppeal            String?
+  aiPhysicalSummary         String?
+  aiLocationSummary         String?
+  aiInconsistencies         String?
+
+  // Distribution & Social
+  sharedDestinations        String? // JSON string
+
+  createdAt                 DateTime   @default(now())
+  updatedAt                 DateTime   @updatedAt
+
+  sightings                 Sighting[]
+}
+
+model Sighting {
+  id                Int      @id @default(autoincrement())
+  caseId            Int
+  case              Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  witnessName       String?
+  witnessContact    String
+  witnessEmail      String?
+  sightingLocation  String
+  landmark          String?
+  sightingDate      String
+  sightingTime      String?
+  description       String
+  sightingPhotoUrl  String?
+  status            String   @default("PENDING_VERIFICATION") // PENDING_VERIFICATION, VERIFIED, DISMISSED
+  aiAnalysisJson    String?  // JSON string of Gemini analysis
+  createdAt         DateTime @default(now())
+}
+
+model OtpVerification {
+  id            Int      @id @default(autoincrement())
+  mobileNumber  String
+  otpHash       String
+  sessionToken  String?  @unique
+  verified      Boolean  @default(false)
+  attempts      Int      @default(0)
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+}

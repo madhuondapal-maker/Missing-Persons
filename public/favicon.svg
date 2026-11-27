@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#080F1D" stroke="#00D4FF" stroke-width="2"/>
+  <!-- Shield shape -->
+  <path d="M32 10 L48 18 L48 32 Q48 44 32 54 Q16 44 16 32 L16 18 Z" fill="#101B2D" stroke="#00D4FF" stroke-width="1.5"/>
+  <!-- Person silhouette -->
+  <circle cx="32" cy="24" r="6" fill="#00D4FF"/>
+  <path d="M20 44 Q20 36 32 36 Q44 36 44 44" fill="#00D4FF"/>
+  <!-- Search/magnify element -->
+  <circle cx="45" cy="45" r="6" fill="none" stroke="#F04452" stroke-width="2"/>
+  <line x1="49" y1="49" x2="53" y2="53" stroke="#F04452" stroke-width="2" stroke-linecap="round"/>
+</svg>
